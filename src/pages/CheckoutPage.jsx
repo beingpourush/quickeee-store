@@ -20,23 +20,23 @@ const INITIAL_ADDRESSES = [
     id: "addr-1",
     label: "Home",
     name: "Pourush Goyal",
-    phone: "9876543210",
-    line1: "42, Vidyadhar Nagar Sector 3",
-    city: "Jaipur",
-    state: "Rajasthan",
-    pincode: "302039",
+    phone: "9876501234",
+    line1: "14, Maple Residency, 100 Feet Road, Indiranagar",
+    city: "Bengaluru",
+    state: "Karnataka",
+    pincode: "560038",
   },
   {
     id: "addr-2",
-    label: "Campus",
+    label: "Work",
     name: "Pourush Goyal",
-    phone: "9876543210",
-    line1: "BH-2, LNMIIT Campus, Rupa ki Nangal",
-    city: "Jaipur",
-    state: "Rajasthan",
-    pincode: "302031",
+    phone: "9876501234",
+    line1: "Suite 402, Orion Tech Park, Outer Ring Road",
+    city: "Bengaluru",
+    state: "Karnataka",
+    pincode: "560103",
   },
-];
+];;
 
 const POPULAR_BANKS = ["HDFC Bank", "ICICI Bank", "State Bank of India", "Axis Bank"];
 const ALL_BANKS = [
