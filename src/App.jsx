@@ -3,6 +3,7 @@ import { StoreProvider, useStore } from "./context/StoreContext";
 import ProductListing from "./pages/ProductListing";
 import BagPage from "./pages/BagPage";
 import CouponsPage from "./pages/CouponsPage";
+import CheckoutPage from "./pages/CheckoutPage";
 
 function ScreenRouter() {
   const { screen, setScreen, bag } = useStore();
@@ -10,6 +11,7 @@ function ScreenRouter() {
   if (screen === "listing") return <ProductListing />;
   if (screen === "bag") return <BagPage />;
   if (screen === "coupons") return <CouponsPage />;
+  if (screen === "checkout") return <CheckoutPage />;
 
   return (
     <div className="min-h-screen flex flex-col justify-between bg-[#F5F2EB] p-6">
@@ -23,10 +25,10 @@ function ScreenRouter() {
         </p>
         <button
           type="button"
-          onClick={() => setScreen("bag")}
+          onClick={() => setScreen("listing")}
           className="px-4 py-2 bg-neutral-950 text-white text-xs font-mono uppercase cursor-pointer"
         >
-          Back to 02 Bag
+          Back to 01 Product Listing
         </button>
       </div>
       <footer className="text-center text-xs font-medium text-neutral-800 pt-8">

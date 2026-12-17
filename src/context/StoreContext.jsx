@@ -28,6 +28,8 @@ export function StoreProvider({ children }) {
     }
   });
 
+  const [lastOrder, setLastOrder] = useState(null);
+
   useEffect(() => {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(bag));
@@ -100,7 +102,6 @@ export function StoreProvider({ children }) {
       );
 
       if (targetExists) {
-        // Merge quantities if the new variant is already in the bag
         return prev
           .filter(
             (item) =>
@@ -127,6 +128,13 @@ export function StoreProvider({ children }) {
         (item) => !(item.productId === productId && item.variant === variant)
       )
     );
+  };
+
+  const clearBagAfterOrder = () => {
+    setBag([]);
+    setAppliedCoupon(null);
+    setLastOrder(null);
+    setScreen("listing");
   };
 
   const totalItems = bag.reduce((sum, item) => sum + item.qty, 0);
@@ -187,6 +195,9 @@ export function StoreProvider({ children }) {
         setAppliedCoupon,
         totalItems,
         pricing,
+        lastOrder,
+        setLastOrder,
+        clearBagAfterOrder,
       }}
     >
       {children}
